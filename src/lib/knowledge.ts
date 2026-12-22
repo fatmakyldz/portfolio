@@ -1,4 +1,4 @@
-import { boundaries, codeSamples, education, experience, faq, projects, research, site, skills } from "../content/portfolio.ts";
+import { boundaries, codeSamples, earlierExperience, education, experience, faq, projects, research, site, skills } from "../content/portfolio.ts";
 
 export type Chunk = { id: string; title: string; url: string; text: string; tags: string[] };
 
@@ -23,6 +23,14 @@ export function buildKnowledge(): Chunk[] {
     text: `${site.name} works at ${experience.company} (${experience.place}), a ${experience.context.toLowerCase()}. Roles: ${experience.roles
       .map((r) => `${r.title}${r.note ? ` (${r.note.toLowerCase()})` : ""}, ${r.period}`)
       .join("; ")}. Work across these roles: ${experience.highlights.join(" ")} ${experience.confidentiality}`,
+  });
+
+  chunks.push({
+    id: "earlier-experience",
+    title: "Earlier internships",
+    url: "/#experience",
+    tags: ["internship", "internships", "intern", "cyber", "gear", "yildiz", "birlik", "web", "php", "earlier", "previous", "experience", "ai", "data", "science"],
+    text: earlierExperience.map((e) => `${e.title} at ${e.company} (${e.place}), ${e.period}: ${e.detail}`).join(" "),
   });
 
   chunks.push({

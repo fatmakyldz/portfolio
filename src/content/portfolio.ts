@@ -32,8 +32,8 @@ export const experience = {
   context: "Defense technology company",
   roles: [
     { title: "Software Engineer", period: "July 2026 – Present", note: "Full-time" },
-    { title: "Candidate Engineer", period: "October 2025 – June 2026" },
-    { title: "Software Engineering Intern", period: "June – August 2025" },
+    { title: "Candidate Engineer, Application Software Department", period: "October 2025 – June 2026", note: "Part-time" },
+    { title: "Software Engineering Intern", period: "June – August 2025", note: "Real-time data and audio recording, a microservice backend, and secure messaging in distributed systems: file transfer, MD5 data integrity, inter-service messaging and performance work" },
   ] as Role[],
   highlights: [
     "Develop Windows desktop applications in C# on .NET 6 with WinForms and DevExpress, used to configure, monitor and exchange data with embedded hardware.",
@@ -45,6 +45,23 @@ export const experience = {
   confidentiality:
     "Product names, source code, customers and program details at CTech are confidential and are not described here.",
 };
+
+export const earlierExperience: { company: string; title: string; period: string; place: string; detail: string }[] = [
+  {
+    company: "Cyber Gear",
+    title: "AI & Data Science Intern",
+    period: "January – March 2025",
+    place: "Istanbul · remote",
+    detail: "Worked on AI and metaverse projects, mainly an AI-powered video generation platform: content research, system testing and user-experience analysis.",
+  },
+  {
+    company: "Yıldız Birlik",
+    title: "Web Developer Intern",
+    period: "June – August 2024",
+    place: "Bursa · on-site",
+    detail: "Designed and built the company's corporate website from scratch with HTML, CSS, JavaScript and PHP: a responsive site with production line, references and contact pages.",
+  },
+];
 
 export const education = {
   degree: "B.Sc. Software Engineering",
@@ -354,7 +371,7 @@ export const faq: { id: string; tags: string[]; answer: string; url: string; tit
     url: "/#experience",
     tags: ["ctech", "current", "job", "work", "employer", "intern", "internship", "candidate", "experience"],
     answer:
-      "Fatma works at CTech Bilişim Teknolojileri, a defense technology company in Istanbul. Her roles there: software engineering intern (June – August 2025), candidate engineer (October 2025 – June 2026) and full-time software engineer since July 2026. She builds C#/.NET 6 desktop applications with WinForms and DevExpress, persistence with EF Core and SQLite, and device communication over ZeroMQ with Protocol Buffers, and writes interface documentation for customer engineers. Product and customer details are confidential.",
+      "Fatma works at CTech Bilişim Teknolojileri, a defense technology company in Istanbul. Her roles there: software engineering intern (June – August 2025), part-time candidate engineer in the Application Software Department (October 2025 – June 2026) and full-time software engineer since July 2026. She builds C#/.NET 6 desktop applications with WinForms and DevExpress, persistence with EF Core and SQLite, and device communication over ZeroMQ with Protocol Buffers, and writes interface documentation for customer engineers. Product and customer details are confidential.",
   },
   {
     id: "faq-distributed",

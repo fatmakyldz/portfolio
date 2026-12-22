@@ -32,6 +32,7 @@ test("retrieval finds the right pages", () => {
   assert.match(offlineAnswer("Is she open to relocating to the U.S., and does she need sponsorship?").answer, /open to relocating.*ask her directly/s);
   for (const c of [offlineAnswer("tell me about her").answer, offlineAnswer("skills").answer]) assert.doesNotMatch(c, /\bI (build|work|am)\b/);
   assert.match(offlineAnswer("When did she intern at CTech?").answer, /June – August 2025/);
+  assert.match(offlineAnswer("Tell me about her internship at Cyber Gear").answer, /Cyber Gear/);
 });
 
 test("rate limiter caps bursts per key", () => {

@@ -3,7 +3,7 @@ import Image from "next/image";
 import { AskButton } from "@/components/AskButton";
 import { Reveal } from "@/components/Reveal";
 import { Tags } from "@/components/Tags";
-import { suggested, codeSamples, education, experience, projects, research, site, skills } from "@/content/portfolio";
+import { suggested, codeSamples, earlierExperience, education, experience, projects, research, site, skills } from "@/content/portfolio";
 
 const H2 = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="font-serif text-[clamp(32px,4.4vw,48px)] leading-[1.06] tracking-tight">{children}</h2>
@@ -55,8 +55,9 @@ export default function Home() {
               {experience.roles.map((r, i) => (
                 <li key={r.title} className="relative pb-4 pl-5 last:pb-0">
                   <span className={`absolute -left-[5px] top-[9px] h-[9px] w-[9px] rounded-full ${i === 0 ? "bg-wine" : "border border-mute bg-paper"}`} aria-hidden />
-                  <p className="font-medium">{r.title}{r.note && <span className="font-normal text-mute"> · {r.note}</span>}</p>
-                  <p className="text-[14px] text-mute">{r.period}</p>
+                  <p className="font-medium">{r.title}</p>
+                  <p className="text-[14px] text-mute">{r.period}{r.note && r.note.length < 20 ? ` · ${r.note}` : ""}</p>
+                  {r.note && r.note.length >= 20 && <p className="mt-1 text-[14.5px] text-body">{r.note}</p>}
                 </li>
               ))}
             </ol>
@@ -64,6 +65,18 @@ export default function Home() {
               {experience.highlights.map((h) => <li key={h}>{h}</li>)}
             </ul>
             <p className="mt-5 text-[13.5px] text-mute">{experience.confidentiality}</p>
+            <h3 className="mt-12 border-t border-line pt-6 text-sm font-semibold">Earlier internships</h3>
+            <ul className="mt-2">
+              {earlierExperience.map((e) => (
+                <li key={e.company} className="border-b border-line py-4 last:border-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <p className="font-medium">{e.title} · {e.company}</p>
+                    <p className="text-[14px] text-mute">{e.period} · {e.place}</p>
+                  </div>
+                  <p className="mt-1.5 text-[15px] text-body">{e.detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </section>
