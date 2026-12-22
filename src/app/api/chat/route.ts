@@ -67,7 +67,11 @@ export async function POST(req: NextRequest) {
   const messages = checked.messages;
 
   const question = messages[messages.length - 1].content;
-  const sources = retrieve(question, 3).map((c) => ({ title: c.title, url: c.url }));
+  const seen = new Set<string>();
+  const sources = retrieve(question, 4)
+    .filter((c) => !seen.has(c.url) && seen.add(c.url))
+    .slice(0, 3)
+    .map((c) => ({ title: c.title, url: c.url }));
 
   if (looksLikeInjection(question)) {
     return NextResponse.json({
