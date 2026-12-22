@@ -138,6 +138,9 @@ export type Project = {
   diagram?: { rows: { label: string; detail: string; key?: boolean }[][]; arrows: string[] };
   shots?: Shot[];
   shotCaption?: string;
+  // Desktop screenshots are shown in browser frames instead of phones.
+  shotFrame?: "phone" | "browser";
+  shotHost?: string;
   links?: { label: string; href: string }[];
   privacy?: string;
 };
@@ -219,6 +222,55 @@ export const projects: Project[] = [
     shotCaption: "App Store screenshots from the iOS build.",
     links: [{ label: "Web app", href: "https://wardrobe.fomertech.com" }],
     privacy: "Private repository; described without source code.",
+  },
+  {
+    slug: "customer-intelligence-rag",
+    name: "Customer Intelligence RAG",
+    kicker: "Applied AI · RAG agent · personal project",
+    summary:
+      "Ask questions across customer feedback, sales-call notes and documentation. A LangChain tool-calling agent searches a pgvector store of local embeddings, labels the insight, and shows every tool call and the sources behind its answer.",
+    status: "Public demo deployed (Vercel, Hugging Face Space, Neon) on ten sample documents; source code public",
+    stack: ["TypeScript", "NestJS", "LangChain", "Groq", "PostgreSQL", "pgvector", "all-MiniLM-L6-v2", "TypeORM", "Next.js", "Tailwind CSS", "Docker Compose"],
+    problem:
+      "Customer insight is scattered across feedback, sales calls and documentation, and a plain chatbot answer is hard to trust. The answer has to come from the company's own documents, and the reader has to see which documents it used and how the agent got there.",
+    contribution:
+      "Personal project, built and deployed alone; it is not professional or client work. Designed the agent and its tools, the embedding and ingestion pipeline, the database schema and REST API in NestJS, the Next.js dashboard, and the free-tier deployment with its abuse protections.",
+    architecture: [
+      "Ingestion: POST /api/ingest embeds each document locally with all-MiniLM-L6-v2 (384 dimensions, via Transformers.js, no API key) and stores it in PostgreSQL with pgvector, alongside its source, type and metadata.",
+      "Retrieval: a vector_search tool runs a cosine-similarity query against an ivfflat index and returns the closest documents with their source labels and similarity scores.",
+      "Agent: a LangChain tool-calling agent on a Groq-hosted model (configurable) decides when to search and when to call categorize_insight, which labels the answer opportunity, risk or neutral; it stops after at most six iterations.",
+      "Source attribution: every response returns the answer, its category, each tool call with its input and output, and the retrieved documents with similarity scores; the dashboard renders all of them.",
+      "Every question and answer is stored with its sources and steps, so earlier sessions can be reopened without running the query again.",
+      "Public-demo protections: an admin token guards ingestion, per-IP rate limits cover questions, ingests and all requests, input sizes are capped, and CORS allows only the configured origins.",
+    ],
+    outcome: [
+      "Deployed on free tiers: the Next.js front end on Vercel at rag.fomertech.com, the NestJS API in a Hugging Face Docker Space, and Postgres with pgvector on Neon. The free backend sleeps when idle, so the first question can take a moment.",
+      "The demo answers from ten sample documents seeded on first start; no real customer data is used. One docker-compose command runs the whole stack locally.",
+    ],
+    diagram: {
+      rows: [
+        [{ label: "Next.js dashboard", detail: "Answer · tool calls · sources" }],
+        [{ label: "NestJS API", detail: "LangChain tool-calling agent", key: true }],
+        [
+          { label: "vector_search", detail: "pgvector cosine" },
+          { label: "categorize_insight", detail: "Opportunity · risk · neutral" },
+          { label: "Groq LLM", detail: "Configurable model" },
+        ],
+      ],
+      arrows: ["REST · rate limited", "Local 384-dim embeddings"],
+    },
+    shots: [
+      { src: "/img/ci-dashboard.webp", alt: "Dashboard answering a question about API rate limits, labelled Risk, with five retrieved sources and their match scores", w: 1600, h: 886 },
+      { src: "/img/ci-reasoning.webp", alt: "Reasoning path showing a semantic search call and a categorize insight call with their inputs and outputs", w: 1444, h: 650 },
+      { src: "/img/ci-ingest.webp", alt: "Form for adding a document with its type, source and metadata", w: 1000, h: 1206 },
+    ],
+    shotFrame: "browser",
+    shotHost: "rag.fomertech.com",
+    shotCaption: "Screenshots from the repository, taken from the running app on its sample data.",
+    links: [
+      { label: "Live demo", href: "https://rag.fomertech.com" },
+      { label: "Source code", href: "https://github.com/fatmakyldz/customer-intelligence-rag" },
+    ],
   },
   {
     slug: "ortakdepo",
@@ -378,13 +430,13 @@ export const research = [
 export const skills: { group: string; items: string }[] = [
   { group: "Languages", items: "C#, Python, Java, TypeScript, JavaScript, C, Dart" },
   { group: ".NET & desktop", items: ".NET 6 and 8, ASP.NET Core, WinForms, DevExpress, Entity Framework Core" },
-  { group: "Backend & APIs", items: "FastAPI, REST, JWT authentication, SignalR, Hangfire, SQLAlchemy, Alembic" },
+  { group: "Backend & APIs", items: "FastAPI, NestJS, REST, JWT authentication, SignalR, Hangfire, SQLAlchemy, Alembic, TypeORM" },
   { group: "Messaging & interfaces", items: "ZeroMQ, Protocol Buffers, interface control documentation" },
   { group: "Data", items: "PostgreSQL, SQLite, Redis, pgvector" },
   { group: "Distributed ML", items: "PyTorch, DistributedDataParallel, NCCL, torchrun, mixed precision, continual learning" },
-  { group: "Applied AI", items: "Claude and OpenAI APIs, Groq, vision-LLM pipelines, RAG with LangChain, output validation" },
+  { group: "Applied AI", items: "Claude and OpenAI APIs, Groq, LangChain tool-calling agents, RAG, embeddings, pgvector, vision-LLM pipelines, output validation, source attribution" },
   { group: "Frontend & mobile", items: "React, Next.js, Expo / React Native, Flutter, Three.js, Unity" },
-  { group: "Delivery", items: "Git, GitHub Actions, Docker, Linux, pytest, xUnit, NUnit, AI-assisted development with code review" },
+  { group: "Delivery", items: "Git, GitHub Actions, Docker, Linux, Vercel, Render, Hugging Face Spaces, Cloudflare R2, Sentry, pytest, xUnit, NUnit, AI-assisted development with code review" },
 ];
 
 export const codeSamples = [
@@ -489,6 +541,13 @@ export const nowRunning: { name: string; href: string; what: string; next: strin
   { name: "Stack & Sell", href: "/projects/stack-and-sell", what: "Playable in the browser", next: "iOS and Android release" },
   { name: "Digtopia", href: "/projects/digtopia", what: "Simulation core merged, 300+ tests", next: "On-device performance on iPhone and iPad" },
   { name: "HOPE + TUNA", href: "/research#hope-tuna", what: "ResNet-18 results in the progress report", next: "ViT-B/16 runs on lab GPUs, toward a paper" },
+];
+
+// Three one-page résumé versions, each tailored to a role family. Same facts, different emphasis.
+export const resumes = [
+  { label: "Software & Backend Engineer", href: "/resume/fatma-karakus-software-backend.pdf", file: "Fatma-Karakus-Software-Backend-Engineer.pdf" },
+  { label: "Applied AI Engineer", href: "/resume/fatma-karakus-applied-ai.pdf", file: "Fatma-Karakus-Applied-AI-Engineer.pdf" },
+  { label: "ML & Distributed Systems Engineer", href: "/resume/fatma-karakus-ml-distributed-systems.pdf", file: "Fatma-Karakus-ML-Distributed-Systems-Engineer.pdf" },
 ];
 
 export const marqueeItems = ["C# / .NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "PyTorch DDP", "NCCL", "ZeroMQ", "Protocol Buffers", "FastAPI", "Claude API", "Next.js", "React", "Expo", "Flutter", "Three.js", "Unity", "Docker", "GitHub Actions"];

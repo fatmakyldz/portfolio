@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { Browser } from "@/components/Frames";
 import { HeroVisual } from "@/components/HeroVisual";
 import { ProjectMedia } from "@/components/ProjectMedia";
-import { suggested, codeSamples, courses, nowRunning, marqueeItems, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
+import { resumes, suggested, codeSamples, courses, nowRunning, marqueeItems, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
 
 const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
 
@@ -35,7 +35,7 @@ export default function Home() {
             <p className="rise rise-3 mt-7 max-w-[48ch] text-[17px] leading-relaxed text-white/70">{site.intro}</p>
             <div className="rise rise-4 mt-9 flex flex-wrap gap-3">
               <Link href="#work" className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[15px] font-medium text-night no-underline transition-colors hover:bg-rose">View work</Link>
-              <a href="/resume.pdf" download="Fatma-Karakus-Resume.pdf" className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-[15px] font-medium no-underline transition-colors hover:border-rose hover:text-rose">Download résumé</a>
+              <Link href="#resumes" className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-[15px] font-medium no-underline transition-colors hover:border-rose hover:text-rose">Résumés</Link>
               <AskButton className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-[15px] font-medium transition-colors hover:border-rose hover:text-rose">Ask Fatma AI</AskButton>
             </div>
           </div>
@@ -286,7 +286,16 @@ export default function Home() {
             <p className="mt-6 max-w-[50ch] text-lg text-white/70">Open to software, backend, full-stack, applied AI and distributed systems roles in the United States, with relocation from Istanbul.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={`mailto:${site.email}`} className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[15px] font-medium text-deep no-underline transition-colors hover:bg-rose">Email me</a>
-              <a href="/resume.pdf" download="Fatma-Karakus-Resume.pdf" className="inline-flex min-h-12 items-center rounded-full border border-white/35 px-6 text-[15px] font-medium no-underline hover:border-white">Download résumé</a>
+            </div>
+            <div id="resumes" className="mt-10 scroll-mt-24">
+              <p className="text-[14px] text-white/55">Résumé versions (PDF, one page each)</p>
+              <ul className="mt-3 flex flex-wrap gap-3">
+                {resumes.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} download={r.file} className="inline-flex min-h-11 items-center rounded-full border border-white/35 px-5 text-[14.5px] font-medium no-underline transition-colors hover:border-rose hover:text-rose">{r.label} ↓</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <ul className="self-end border-t border-white/20 text-[16px]">

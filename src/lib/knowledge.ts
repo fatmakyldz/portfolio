@@ -1,4 +1,4 @@
-import { boundaries, codeSamples, courses, earlierExperience, education, experience, websites, faq, projects, research, site, skills } from "../content/portfolio.ts";
+import { resumes, boundaries, codeSamples, courses, earlierExperience, education, experience, websites, faq, projects, research, site, skills } from "../content/portfolio.ts";
 
 export type Chunk = { id: string; title: string; url: string; text: string; tags: string[] };
 
@@ -92,6 +92,22 @@ export function buildKnowledge(): Chunk[] {
       text: `${r.name} (${r.kicker}). ${r.summary} ${r.points.join(" ")}`,
     });
   }
+
+  chunks.push({
+    id: "resumes",
+    title: "Résumés",
+    url: "/#resumes",
+    tags: ["resume", "résumé", "cv", "download", "pdf", "versions", "backend", "applied", "ml"],
+    text: `Fatma has three one-page résumé versions with the same facts and different emphasis: ${resumes.map((r) => `${r.label} (${r.href})`).join("; ")}. They can be downloaded from the contact section.`,
+  });
+
+  chunks.push({
+    id: "fatma-ai",
+    title: "Fatma AI (this assistant)",
+    url: "/",
+    tags: ["fatma", "ai", "assistant", "chatbot", "bot", "portfolio", "site", "website", "guardrails", "injection", "safety"],
+    text: "Fatma AI, the assistant on this site, is a personal project Fatma built for her portfolio: a Next.js server-side route calls the Claude API and answers only from a curated knowledge base built from the site content, with same-origin checks, per-IP rate limits, input limits, prompt-injection detection, an output filter and an offline fallback, covered by automated tests. The portfolio site itself is built with Next.js, TypeScript and Tailwind CSS and deployed on Vercel.",
+  });
 
   chunks.push({
     id: "code-samples",

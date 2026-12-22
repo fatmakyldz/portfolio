@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fatma Karakuş — ML &amp; Distributed Systems Engineer</title>
+<link rel="stylesheet" href="base.css"></head><body>
+<h1>Fatma Karakuş</h1>
+<div class="sub">ML &amp; Distributed Systems Engineer</div>
+<div class="contact">Istanbul, Türkiye · Open to U.S. relocation · <a href="mailto:karakusfatmaa9@gmail.com">karakusfatmaa9@gmail.com</a> · <a href="https://fatma-karakus.vercel.app">fatma-karakus.vercel.app</a> · <a href="https://www.linkedin.com/in/fatmakyildiz/">linkedin.com/in/fatmakyildiz</a> · <a href="https://github.com/fatmakyldz">github.com/fatmakyldz</a></div>
+<p class="summary">Software engineer working where models meet systems: multi-GPU training with PyTorch DDP and NCCL, continual-learning research, and message-based communication between devices and tools at a defense technology company.</p>
+
+<h2>RESEARCH &amp; DISTRIBUTED TRAINING</h2>
+<div class="r"><b>Computing on Distributed GPUs — graduation project, Bahçeşehir University</b><span>PyTorch DDP · NCCL · 2026</span></div>
+<ul>
+<li>Team capstone on training class-incremental continual-learning models across GPUs and nodes, and on how distribution affects accuracy and forgetting.</li>
+<li>Wrote the multi-GPU entry point launched with torchrun: DDP for the backbone and classifier, manual all-reduce for memory parameters updated outside autograd, rank-0 evaluation, checkpointing with resume.</li>
+<li>Added mixed precision (AMP), gradient accumulation and gradient checkpointing so the same code runs from a laptop to a multi-GPU lab server; prepared the CIFAR data pipeline and baseline scripts.</li>
+</ul>
+<div class="r"><b>HOPE + TUNA — ongoing independent research</b><span>PyTorch · CIFAR-100</span></div>
+<ul>
+<li>Primary author of a HOPE-style model with a four-level continual memory updated by a closed-form teach signal, combined with Gaussian classifier alignment adapted from TUNA (ICCV 2025).</li>
+<li>Best ResNet-18 configuration on CIFAR-100 (10 tasks × 10 classes): 56.69% average accuracy vs. a 44.50% baseline, 16.64% forgetting (internal report, not peer reviewed). ViT-B/16 runs in progress.</li>
+</ul>
+
+<h2>EXPERIENCE</h2>
+<div class="r"><b>CTech Bilişim Teknolojileri — defense technology company</b><span>Istanbul</span></div>
+<div class="r"><span class="role">Software Engineer (full-time)</span><span>Jul 2026 – Present</span></div>
+<div class="r"><span class="role">Candidate Engineer, Application Software (part-time)</span><span>Oct 2025 – Jun 2026</span></div>
+<div class="r"><span class="role">Software Engineering Intern — real-time data/audio recording, microservice backend, secure messaging</span><span>Jun – Aug 2025</span></div>
+<ul>
+<li>Build message-based device and tool communication with ZeroMQ, using Protocol Buffers as the interface contract; work with embedded Linux devices during integration.</li>
+<li>Develop Windows desktop applications in C#/.NET 6 (WinForms, DevExpress) for embedded hardware, with EF Core and SQLite; write interface documentation for customer teams.</li>
+</ul>
+<div class="r" style="margin-top:4px"><b>AI &amp; Data Science Intern — Cyber Gear (Dubai)</b><span>Remote · Jan – Mar 2025</span></div>
+<ul><li>Wrote AI articles, reports and course material; tested and analysed UX for an AI video generation platform.</li></ul>
+<div class="r"><b>Web Developer Intern — Yıldız Birlik</b><span>Bursa · Jun – Aug 2024</span></div>
+<ul><li>Built the corporate website from scratch (HTML, CSS, JavaScript, PHP).</li></ul>
+
+<h2>SELECTED PROJECTS</h2>
+<div class="r"><b>SmartWardrobe AI — outfit assistant for iOS, Android and web</b><span>Claude API · FastAPI · Expo</span></div>
+<ul><li>Vision-LLM tagging and outfit generation routed to Claude with Groq fallback; server-side validation of every structured answer; FastAPI + Postgres with CI on two databases.</li></ul>
+<div class="r"><b>Customer Intelligence RAG</b><span>LangChain · pgvector</span></div>
+<ul><li>Tool-calling agent over local 384-dim embeddings in PostgreSQL with a pgvector cosine index; tool calls and retrieved sources shown in the UI.</li></ul>
+<div class="r"><b>Şantera — multi-tenant fleet management SaaS</b><span>.NET 8 · PostgreSQL · Flutter</span></div>
+<ul><li>ASP.NET Core API with EF Core tenant isolation; Flutter driver app with an offline queue and idempotent replay; on a staging server ahead of a first pilot.</li></ul>
+
+<h2>SKILLS</h2>
+<div class="sk">
+<div><b>ML:</b> PyTorch, DistributedDataParallel, NCCL, torchrun, mixed precision, continual learning, ResNet, embeddings</div>
+<div><b>Systems:</b> ZeroMQ, Protocol Buffers, Linux, Docker, PostgreSQL, Redis, GitHub Actions</div>
+<div><b>Languages:</b> Python, C#, C, TypeScript, Java, SQL</div>
+<div><b>Applied AI &amp; backend:</b> Claude/OpenAI APIs, LangChain, RAG, FastAPI, ASP.NET Core, .NET 6/8</div>
+</div>
+
+<h2>EDUCATION</h2>
+<div class="r"><b>B.Sc. Software Engineering — Bahçeşehir University</b><span>Istanbul · 2026</span></div>
+</body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fatma Karakuş — Applied AI Engineer</title>
+<link rel="stylesheet" href="base.css"></head><body>
+<h1>Fatma Karakuş</h1>
+<div class="sub">Applied AI Engineer · LLM applications, RAG and agents</div>
+<div class="contact">Istanbul, Türkiye · Open to U.S. relocation · <a href="mailto:karakusfatmaa9@gmail.com">karakusfatmaa9@gmail.com</a> · <a href="https://fatma-karakus.vercel.app">fatma-karakus.vercel.app</a> · <a href="https://www.linkedin.com/in/fatmakyildiz/">linkedin.com/in/fatmakyildiz</a> · <a href="https://github.com/fatmakyldz">github.com/fatmakyldz</a></div>
+<p class="summary">Software engineer who builds LLM features into working products: a Claude-powered outfit assistant, a tool-calling RAG agent and a grounded recruiter assistant. Full-time, I build C#/.NET software and device messaging at a defense technology company.</p>
+
+<h2>SELECTED AI PROJECTS</h2>
+<div class="r"><b>SmartWardrobe AI — outfit assistant for iOS, Android and web</b><span>Claude API · FastAPI · Expo</span></div>
+<ul>
+<li>Vision-LLM pipeline: uploads are stripped of EXIF, converted to WebP and tagged (category, colour, pattern, warmth, season); the user confirms the tags.</li>
+<li>Tagging, intent parsing and outfit generation are routed to Claude with Groq-hosted models as fallback; per-plan daily AI budgets. Version 1.0 complete, web build live.</li>
+<li>The model may only reference the user's own item IDs; every structured answer is validated server-side (vocabulary, IDs, ownership) and the model never writes to the database.</li>
+</ul>
+<div class="r"><b>Customer Intelligence RAG — tool-calling agent over customer feedback</b><span>LangChain · pgvector · NestJS</span></div>
+<ul>
+<li>LangChain tool-calling agent that chooses between vector search and classifying an insight (opportunity, risk, neutral); the UI shows each tool call and the retrieved sources.</li>
+<li>Local all-MiniLM-L6-v2 embeddings in PostgreSQL with a pgvector cosine index; deployed with a Next.js front end.</li>
+</ul>
+<div class="r"><b>Fatma AI — recruiter assistant on my portfolio</b><span>Claude API · Next.js</span></div>
+<ul><li>Answers only from a curated knowledge base; server-side route with same-origin checks, per-IP rate limits, prompt-injection detection, an output filter and an offline fallback; covered by tests.</li></ul>
+<div class="r"><b>Şantera — multi-tenant fleet management SaaS</b><span>.NET 8 · PostgreSQL · Flutter</span></div>
+<ul><li>ASP.NET Core API with tenant isolation; Flutter app with an offline queue; on staging ahead of a first pilot.</li></ul>
+
+<h2>EXPERIENCE</h2>
+<div class="r"><b>CTech Bilişim Teknolojileri — defense technology company</b><span>Istanbul</span></div>
+<div class="r"><span class="role">Software Engineer (full-time)</span><span>Jul 2026 – Present</span></div>
+<div class="r"><span class="role">Candidate Engineer, Application Software (part-time)</span><span>Oct 2025 – Jun 2026</span></div>
+<div class="r"><span class="role">Software Engineering Intern — microservice backend, real-time recording, secure messaging</span><span>Jun – Aug 2025</span></div>
+<ul>
+<li>Internship: microservice backend with inter-service messaging, MD5-checked file transfer and performance work.</li>
+<li>Develop Windows desktop applications in C#/.NET 6 (WinForms, DevExpress) for embedded hardware, with EF Core and SQLite; build device messaging with ZeroMQ and Protocol Buffers.</li>
+</ul>
+<div class="r" style="margin-top:4px"><b>AI &amp; Data Science Intern — Cyber Gear (Dubai)</b><span>Remote · Jan – Mar 2025</span></div>
+<ul><li>Wrote AI articles and course material; tested and analysed UX for an AI video generation platform.</li></ul>
+<div class="r"><b>Web Developer Intern — Yıldız Birlik</b><span>Bursa · Jun – Aug 2024</span></div>
+<ul><li>Built the corporate website from scratch (HTML, CSS, JavaScript, PHP).</li></ul>
+
+<h2>RESEARCH</h2>
+<div class="r"><b>HOPE + TUNA — continual learning, ongoing</b><span>PyTorch · CIFAR-100</span></div>
+<ul><li>Primary author; ResNet-18 on CIFAR-100: 56.69% vs. 44.50% baseline accuracy (internal report, not peer reviewed).</li></ul>
+<div class="r"><b>Computing on Distributed GPUs — graduation project</b><span>PyTorch DDP · NCCL</span></div>
+<ul><li>Multi-GPU training entry point with torchrun, DDP, manual all-reduce, mixed precision and checkpoint resume.</li></ul>
+
+<h2>SKILLS</h2>
+<div class="sk">
+<div><b>AI:</b> Claude and OpenAI APIs, Groq, LangChain, RAG, tool calling, vision LLMs, output validation, pgvector, PyTorch</div>
+<div><b>Languages:</b> Python, TypeScript, JavaScript, C#, Java, SQL</div>
+<div><b>Backend &amp; apps:</b> FastAPI, SQLAlchemy, NestJS, ASP.NET Core, PostgreSQL, Next.js, React, Expo/React Native</div>
+<div><b>Delivery:</b> Docker, GitHub Actions, Vercel, Hugging Face Spaces, Cloudflare R2, Sentry, pytest</div>
+</div>
+
+<h2>EDUCATION</h2>
+<div class="r"><b>B.Sc. Software Engineering — Bahçeşehir University</b><span>Istanbul · 2026</span></div>
+</body></html>

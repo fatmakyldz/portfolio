@@ -1,9 +1,18 @@
 import type { Project } from "@/content/portfolio";
-import { Phone } from "./Frames";
+import { Browser, Phone } from "./Frames";
 
 // Large visual for a project card: two phone frames for projects with
 // screenshots, a dark architecture panel for those without.
 export function ProjectMedia({ p }: { p: Project }) {
+  if (p.shots && p.shotFrame === "browser") {
+    const [a, b] = p.shots;
+    return (
+      <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-soft">
+        <Browser src={a.src} alt={a.alt} host={p.shotHost} className="lift absolute left-[6%] top-[10%] w-[84%]" />
+        {b && <Browser src={b.src} alt={b.alt} className="lift absolute bottom-[8%] right-[5%] w-[56%]" />}
+      </div>
+    );
+  }
   if (p.shots && p.shots.length >= 2) {
     const [a, b] = p.shots;
     return (

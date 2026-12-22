@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AskButton } from "@/components/AskButton";
 import { Diagram } from "@/components/Diagram";
 import { Reveal } from "@/components/Reveal";
-import { Phone } from "@/components/Frames";
+import { Browser, Phone } from "@/components/Frames";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { Tags } from "@/components/Tags";
 import { projects } from "@/content/portfolio";
@@ -64,7 +64,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </header>
 
       <div className="mt-14">
-        {p.shots ? (
+        {p.shots && p.shotFrame === "browser" ? (
+          <figure>
+            <div className="grid items-start gap-6 rounded-2xl bg-soft p-6 sm:p-10 md:grid-cols-2">
+              {p.shots.map((s, i) => (
+                <Browser key={s.src} src={s.src} alt={s.alt} host={i === 0 ? p.shotHost : undefined} className={i === 0 ? "md:col-span-2" : ""} />
+              ))}
+            </div>
+            {p.shotCaption && <figcaption className="mt-3 text-[13px] text-mute">{p.shotCaption}</figcaption>}
+          </figure>
+        ) : p.shots ? (
           <figure>
             <div className="snap-row gap-5 rounded-2xl bg-soft p-6 sm:p-10" tabIndex={0} aria-label="Screenshots, scroll sideways">
               {p.shots.map((s) => <Phone key={s.src} src={s.src} alt={s.alt} className="w-[min(62vw,230px)]" />)}
