@@ -189,6 +189,7 @@ export default function Home() {
           <ul className="mt-12 border-t border-paper/25 text-[17px]">
             {[
               ["E-mail", <a key="e" href={`mailto:${site.email}`} className="hover:text-[#e7a2ab]">{site.email}</a>],
+              ["LinkedIn", <a key="l" href={site.linkedin} rel="me" className="hover:text-[#e7a2ab]">linkedin.com/in/fatmakyildiz</a>],
               ["GitHub", <a key="g" href={site.github} rel="me" className="hover:text-[#e7a2ab]">github.com/fatmakyldz</a>],
               ["Résumé", <a key="r" href="/resume.pdf" download="Fatma-Karakus-Resume.pdf" className="hover:text-[#e7a2ab]">Download PDF</a>],
               ["Location", `${site.location} · open to U.S. relocation`],

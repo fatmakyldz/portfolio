@@ -7,6 +7,7 @@ export const site = {
   title: "Software Engineer",
   email: "karakusfatmaa9@gmail.com",
   github: "https://github.com/fatmakyldz",
+  linkedin: "https://www.linkedin.com/in/fatmakyildiz/",
   location: "Istanbul, Türkiye",
   relocation: "Open to relocating to the United States",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fatma-karakus.vercel.app",

@@ -12,7 +12,7 @@ export function buildKnowledge(): Chunk[] {
     title: "About Fatma",
     url: "/",
     tags: ["about", "who", "summary", "background", "introduction", "relocation", "us", "usa", "united", "states", "relocate", "location", "istanbul", "roles", "interests", "career", "looking", "open", "move"],
-    text: `${site.name} is a software engineer based in ${site.location}. She builds desktop software and backend services in C# and .NET and works on distributed deep learning with PyTorch. She is open to relocating to the United States and is interested in these roles: ${site.targetRoles.join(", ")}. Contact: ${site.email}. GitHub: ${site.github}.`,
+    text: `${site.name} is a software engineer based in ${site.location}. She builds desktop software and backend services in C# and .NET and works on distributed deep learning with PyTorch. She is open to relocating to the United States and is interested in these roles: ${site.targetRoles.join(", ")}. Contact: ${site.email}. GitHub: ${site.github}. LinkedIn: ${site.linkedin}.`,
   });
 
   chunks.push({
@@ -74,7 +74,7 @@ export function buildKnowledge(): Chunk[] {
     title: "What this portfolio does not cover",
     url: "/#contact",
     tags: ["visa", "sponsorship", "h1b", "h-1b", "authorization", "green", "card", "citizen", "salary", "compensation", "pay", "references", "availability", "start", "notice", "publications", "awards"],
-    text: boundaries.join(" ") + ` Contact: ${site.email}.`,
+    text: boundaries.join(" ") + ` Contact: ${site.email}. LinkedIn: ${site.linkedin}.`,
   });
 
   for (const f of faq) chunks.push({ id: f.id, title: f.title, url: f.url, tags: f.tags, text: f.answer });

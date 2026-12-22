@@ -9,6 +9,8 @@ export function Footer() {
           <a href={`mailto:${site.email}`} className="hover:text-ink">{site.email}</a>
           <span aria-hidden> · </span>
           <a href={site.github} className="hover:text-ink" rel="me">GitHub</a>
+          <span aria-hidden> · </span>
+          <a href={site.linkedin} className="hover:text-ink" rel="me">LinkedIn</a>
         </p>
       </div>
     </footer>

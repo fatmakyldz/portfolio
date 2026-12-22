@@ -40,7 +40,7 @@ const personLd = {
   worksFor: { "@type": "Organization", name: experience.company },
   alumniOf: { "@type": "CollegeOrUniversity", name: education.school },
   address: { "@type": "PostalAddress", addressLocality: "Istanbul", addressCountry: "TR" },
-  sameAs: [site.github],
+  sameAs: [site.github, site.linkedin],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
