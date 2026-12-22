@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Fatma Karakuş — Résumé</title>
+<style>
+@page{size:Letter;margin:0.45in 0.55in}
+body{font:9.2pt/1.3 "Liberation Sans","Arimo",Arial,sans-serif;color:#141414;margin:0}
+h1{font:400 25pt/1 Georgia,"Times New Roman",serif;margin:0}
+.sub{color:#7a1f2b;font-size:11pt;margin:4px 0 6px}
+.contact{font-size:9.4pt;color:#444}
+h2{font:600 9.4pt/1 "Inter",Arial,sans-serif;color:#7a1f2b;border-bottom:1px solid #141414;padding-bottom:4px;margin:11px 0 6px}
+.r{display:flex;justify-content:space-between;gap:12px}
+.r b{font-weight:600}.r span{color:#555;font-size:9.4pt;white-space:nowrap}
+ul{margin:2px 0 5px;padding-left:15px}li{margin:1.5px 0}
+p{margin:2px 0 6px}
+.st{color:#555;font-size:9.2pt}
+.sk div{margin:2px 0}.sk b{font-weight:600}
+</style></head><body>
+<h1>Fatma Karakuş</h1>
+<div class="sub">Software Engineer · Backend, desktop and distributed systems</div>
+<div class="contact">Istanbul, Türkiye · Open to U.S. relocation · karakusfatmaa9@gmail.com · github.com/fatmakyldz</div>
+
+
+
+<h2>Experience</h2>
+<div class="r"><b>CTech Bilişim Teknolojileri — defense technology company</b><span>Istanbul</span></div>
+<div class="r"><span style="color:#141414">Software Engineer (full-time)</span><span>Jul 2026 – Present</span></div>
+<div class="r"><span style="color:#141414">Candidate Engineer</span><span>Oct 2025 – Jun 2026</span></div>
+<div class="r"><span style="color:#141414">Software Engineering Intern</span><span>Jun – Aug 2025</span></div>
+<ul>
+<li>Develop Windows desktop applications in C#/.NET 6 with WinForms and DevExpress for configuring, monitoring and exchanging data with embedded hardware, with local persistence in Entity Framework Core and SQLite.</li>
+
+<li>Build message-based device and tool communication with ZeroMQ, using Protocol Buffers as the interface contract.</li>
+<li>Author interface documentation describing message definitions and data flows for customer engineering teams; work with embedded Linux devices during integration.</li>
+</ul>
+
+<h2>Selected projects</h2>
+<div class="r"><b>Şantera — multi-tenant fleet management SaaS</b><span>.NET 8 · PostgreSQL · React · Flutter</span></div>
+<ul>
+<li>Built a layered ASP.NET Core API with tenant isolation via EF Core global query filters, JWT role-based auth, rate limiting, Hangfire jobs, SignalR notifications and QR-verifiable PDF waybills.</li>
+<li>Flutter driver app with an offline trip queue and idempotent replay using client-generated IDs; CI-gated integration tests; running on a staging VPS ahead of a first customer pilot.</li>
+</ul>
+<div class="r"><b>SmartWardrobe AI — outfit assistant</b><span>FastAPI · Claude API · Expo</span></div>
+<ul>
+<li>Vision-LLM tagging and outfit generation routed to Claude with Groq fallback; server-side validation guarantees suggestions reference only the user's own items.</li>
+<li>FastAPI, SQLAlchemy/Alembic on Postgres, Argon2id/JWT auth; one Expo codebase for iOS, Android and web in English and Turkish.</li>
+</ul>
+<div class="r"><b>OrtakDepo — shared ledger for a two-partner business</b><span>FastAPI · SQLite · Docker</span></div>
+<ul><li>Integer minor-unit money handling with a strict amount parser, automatic recurring instalments, reminder e-mails, partner balance and PDF/Excel exports; pytest coverage of money logic.</li></ul>
+<div class="r"><b>Stack &amp; Sell — 3D game for web and mobile</b><span>Three.js · Capacitor</span></div>
+<ul><li>One build for YouTube Playables, iOS and Android behind a platform SDK layer; an automated bot plays the full game to measure and tune pacing.</li></ul>
+<div class="r"><b>Digtopia — excavation simulator (in development)</b><span>C# · Unity 6</span></div>
+<ul><li>Engine-independent C# simulation core (height-field terrain, volume ledger, deterministic slope relaxation, excavator kinematics) with 300+ NUnit tests.</li></ul>
+
+<h2>Research &amp; distributed computing</h2>
+<div class="r"><b>Computing on Distributed GPUs — graduation project</b><span>PyTorch DDP · NCCL</span></div>
+<ul><li>Team capstone on distributed training for class-incremental continual learning. Built the data pipeline and baseline scripts, and a torchrun multi-GPU entry point with DDP, manual all-reduce for out-of-autograd memory parameters, AMP and checkpoint resume.</li></ul>
+<div class="r"><b>HOPE + TUNA — ongoing independent research</b><span>PyTorch · CIFAR-100</span></div>
+<ul><li>Primary author of a HOPE-style continual memory model with TUNA-adapted Gaussian classifier alignment. Best ResNet-18 configuration: 56.69% average accuracy on CIFAR-100 (10×10) vs. 44.50% baseline (internal report, not peer reviewed).</li></ul>
+
+<h2>Skills</h2>
+<div class="sk">
+<div><b>Languages:</b> C#, Python, Java, TypeScript, JavaScript, C, Dart</div>
+<div><b>Backend &amp; desktop:</b> .NET 6/8, ASP.NET Core, WinForms, DevExpress, EF Core, FastAPI, SQLAlchemy, SignalR, Hangfire, JWT</div>
+<div><b>Messaging &amp; data:</b> ZeroMQ, Protocol Buffers, PostgreSQL, SQLite, Redis, pgvector</div>
+<div><b>ML &amp; AI:</b> PyTorch, DDP, NCCL, mixed precision, continual learning, Claude/OpenAI APIs, RAG, LangChain</div>
+<div><b>Clients &amp; delivery:</b> React, Expo/React Native, Flutter, Three.js, Unity, Docker, GitHub Actions, Linux, pytest, xUnit, NUnit</div>
+</div>
+
+<h2>Education</h2>
+<div class="r"><b>B.Sc. Software Engineering — Bahçeşehir University</b><span>Istanbul · 2026</span></div>
+</body></html>

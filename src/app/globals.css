@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/500.css";
+@import "@fontsource/newsreader/400-italic.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+  --color-wine: var(--wine);
+  --color-body: var(--body);
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0e0d0d);
+  --ink: light-dark(#141414, #efecea);
+  --body: light-dark(#2b2b2b, #d6d2cf);
+  --mute: light-dark(#5e5e5e, #a29d9a);
+  --line: light-dark(#e5e3e0, #2b2828);
+  --soft: light-dark(#f6f5f3, #171515);
+  --wine: light-dark(#7a1f2b, #e08893);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+html { scroll-padding-top: 80px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+* { min-width: 0; }
+::selection { background: var(--wine); color: #fff; }
+
+a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+
+.dash > li { position: relative; padding-left: 1.4rem; }
+.dash > li::before { content: ""; position: absolute; left: 0; top: .78em; width: .65rem; height: 1px; background: var(--wine); }
+
+.snap-row { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+.snap-row > * { flex: 0 0 auto; scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

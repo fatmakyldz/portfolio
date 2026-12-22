@@ -1,0 +1,139 @@
+import { boundaries, codeSamples, education, experience, faq, projects, research, site, skills } from "../content/portfolio.ts";
+
+export type Chunk = { id: string; title: string; url: string; text: string; tags: string[] };
+
+// The curated knowledge base. Built only from verified site content, so the
+// assistant can never know more than the public portfolio says.
+export function buildKnowledge(): Chunk[] {
+  const chunks: Chunk[] = [];
+
+  chunks.push({
+    id: "profile",
+    title: "About Fatma",
+    url: "/",
+    tags: ["about", "who", "summary", "background", "introduction", "relocation", "us", "usa", "united", "states", "relocate", "location", "istanbul", "roles", "interests", "career", "looking", "open", "move"],
+    text: `${site.name} is a software engineer based in ${site.location}. She builds desktop software and backend services in C# and .NET and works on distributed deep learning with PyTorch. She is open to relocating to the United States and is interested in these roles: ${site.targetRoles.join(", ")}. Contact: ${site.email}. GitHub: ${site.github}.`,
+  });
+
+  chunks.push({
+    id: "experience",
+    title: "Professional experience at CTech",
+    url: "/#experience",
+    tags: ["experience", "work", "job", "employer", "ctech", "intern", "internship", "candidate", "engineer", "current", "csharp", "c#", ".net", "dotnet", "winforms", "devexpress", "zeromq", "protobuf", "desktop", "embedded", "years", "defense", "professional"],
+    text: `${site.name} works at ${experience.company} (${experience.place}), a ${experience.context.toLowerCase()}. Roles: ${experience.roles
+      .map((r) => `${r.title}${r.note ? ` (${r.note.toLowerCase()})` : ""}, ${r.period}`)
+      .join("; ")}. Work across these roles: ${experience.highlights.join(" ")} ${experience.confidentiality}`,
+  });
+
+  chunks.push({
+    id: "education",
+    title: "Education",
+    url: "/#education",
+    tags: ["education", "degree", "university", "school", "graduate", "graduated", "bahcesehir", "bachelor", "bsc", "study"],
+    text: `${education.degree}, ${education.school}, ${education.place}, graduated ${education.year}. ${education.detail}`,
+  });
+
+  chunks.push({
+    id: "skills",
+    title: "Technical skills",
+    url: "/#skills",
+    tags: ["skills", "stack", "languages", "technologies", "tools", "know", "python", "java", "typescript", "react", "flutter", "docker", "pytorch", "ai", "llm"],
+    text: skills.map((s) => `${s.group}: ${s.items}.`).join(" "),
+  });
+
+  for (const p of projects) {
+    chunks.push({
+      id: p.slug,
+      title: p.name,
+      url: `/projects/${p.slug}`,
+      tags: [p.slug, ...p.name.toLowerCase().split(/\W+/), ...p.kicker.toLowerCase().split(/\W+/), ...p.stack.map((s) => s.toLowerCase()), "project", "projects", "built"],
+      text: `${p.name} (${p.kicker}). ${p.summary} Status: ${p.status}. Problem: ${p.problem} Contribution: ${p.contribution} Architecture: ${p.architecture.join(" ")} Outcome: ${p.outcome.join(" ")} Stack: ${p.stack.join(", ")}.${p.privacy ? ` ${p.privacy}` : ""}`,
+    });
+  }
+
+  for (const r of research) {
+    chunks.push({
+      id: r.slug,
+      title: r.name,
+      url: `/research#${r.slug}`,
+      tags: [r.slug, "research", "distributed", "gpu", "gpus", "ddp", "nccl", "pytorch", "continual", "learning", "forgetting", "cifar", "capstone", "graduation", "thesis", "paper", "publication", "hope", "tuna", "ml", "deep", "accuracy", "results"],
+      text: `${r.name} (${r.kicker}). ${r.summary} ${r.points.join(" ")}`,
+    });
+  }
+
+  chunks.push({
+    id: "code-samples",
+    title: "Public code samples",
+    url: "/#projects",
+    tags: ["code", "sample", "github", "public", "zeromq", "transfer", "c"],
+    text: codeSamples.map((c) => `${c.name}: ${c.detail} (${c.href})`).join(" "),
+  });
+
+  chunks.push({
+    id: "boundaries",
+    title: "What this portfolio does not cover",
+    url: "/#contact",
+    tags: ["visa", "sponsorship", "h1b", "h-1b", "authorization", "green", "card", "citizen", "salary", "compensation", "pay", "references", "availability", "start", "notice", "publications", "awards"],
+    text: boundaries.join(" ") + ` Contact: ${site.email}.`,
+  });
+
+  for (const f of faq) chunks.push({ id: f.id, title: f.title, url: f.url, tags: f.tags, text: f.answer });
+
+  return chunks;
+}
+
+export const knowledge = buildKnowledge();
+
+export function knowledgeAsText(): string {
+  return knowledge.map((c) => `<entry id="${c.id}" page="${c.url}" title="${c.title}">\n${c.text}\n</entry>`).join("\n");
+}
+
+const STOP = new Set("the a an and or of to in on for is are was were what which who how does do did her she fatma about with has have tell me can you your any this that it at as by from be".split(" "));
+
+function words(s: string): string[] {
+  return s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .split(/[^a-z0-9#.+]+/)
+    .filter((w) => w.length > 1 && !STOP.has(w));
+}
+
+// Small keyword retriever. Used for related links and for the offline fallback.
+export function retrieve(query: string, k = 3): Chunk[] {
+  const q = words(query);
+  if (!q.length) return [];
+  const scored = knowledge.map((c) => {
+    const tagSet = new Set(c.tags.flatMap((t) => words(t)));
+    const body = words(c.title + " " + c.text);
+    let score = 0;
+    for (const w of q) {
+      if (tagSet.has(w)) score += 3;
+      score += Math.min(body.filter((b) => b === w || (w.length > 4 && b.startsWith(w))).length, 3);
+    }
+    return { c, score };
+  });
+  const ranked = scored.filter((s) => s.score > 0).sort((a, b) => b.score - a.score);
+  // Keep only results reasonably close to the best match, so links stay relevant.
+  const floor = (ranked[0]?.score ?? 0) * 0.5;
+  return ranked
+    .filter((s) => s.score >= floor)
+    .slice(0, k)
+    .map((s) => s.c);
+}
+
+// Answer composed only from knowledge-base text, used when no model is available.
+export function offlineAnswer(query: string): { answer: string; sources: { title: string; url: string }[] } {
+  const hits = retrieve(query, 3);
+  if (!hits.length) {
+    return {
+      answer: `I can answer questions about Fatma's experience, projects, research, skills, education and relocation plans. I don't have information on that topic. For anything else, please contact her at ${site.email}.`,
+      sources: [{ title: "Contact", url: "/#contact" }],
+    };
+  }
+  const first = hits.find((h) => h.id.startsWith("faq-")) ?? hits[0];
+  const sentences = first.id.startsWith("faq-") ? first.text : first.text.split(/(?<=[.!?])\s+/).slice(0, 4).join(" ");
+  const seen = new Set<string>();
+  const sources = hits.filter((h) => !seen.has(h.url) && seen.add(h.url)).map((h) => ({ title: h.title, url: h.url }));
+  return { answer: sentences, sources };
+}
