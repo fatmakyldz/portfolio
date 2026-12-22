@@ -51,8 +51,8 @@ export const earlierExperience: { company: string; title: string; period: string
     company: "Cyber Gear",
     title: "AI & Data Science Intern",
     period: "January – March 2025",
-    place: "Istanbul · remote",
-    detail: "Worked on AI and metaverse projects, mainly an AI-powered video generation platform: content research, system testing and user-experience analysis.",
+    place: "Dubai-based agency · remote",
+    detail: "Remote internship (mid-January to mid-March 2025) confirmed by an experience certificate from the company: wrote articles and reports on AI topics, prepared AI course material and researched thought-leadership reports, and contributed content research, testing and UX analysis for an AI-powered video generation platform.",
   },
   {
     company: "Yıldız Birlik",
