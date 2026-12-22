@@ -1,9 +1,10 @@
 import { SmartLink as Link } from "@/components/SmartLink";
 import { AskButton } from "@/components/AskButton";
 import { Reveal } from "@/components/Reveal";
-import { Browser, Phone } from "@/components/Frames";
+import { Browser } from "@/components/Frames";
+import { HeroVisual } from "@/components/HeroVisual";
 import { ProjectMedia } from "@/components/ProjectMedia";
-import { suggested, codeSamples, courses, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
+import { suggested, codeSamples, courses, nowRunning, marqueeItems, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
 
 const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
 
@@ -17,8 +18,6 @@ function Heading({ id, label, children, dark = false }: { id: string; label: str
 }
 
 export default function Home() {
-  const sw = projects.find((p) => p.slug === "smartwardrobe-ai")!.shots!;
-  const ss = projects.find((p) => p.slug === "stack-and-sell")!.shots!;
   return (
     <>
       {/* Hero */}
@@ -41,12 +40,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[640px]" aria-label="Screens from Fatma's projects" role="img">
-            <Browser src={websites[3].image} alt="" host={websites[3].host} priority className="rise rise-2 absolute left-0 top-[4%] w-[88%]" />
-            <Phone src={sw[0].src} alt="" priority className="rise rise-3 absolute bottom-0 right-[22%] w-[29%] -rotate-[3deg]" />
-            <Phone src={ss[1].src} alt="" priority className="rise rise-4 absolute bottom-[6%] right-0 w-[27%] rotate-[4deg]" />
-          </div>
-        </div>
+          <HeroVisual />
+                </div>
 
         <div className={`${wrap} relative`}>
           <dl className="grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
@@ -63,10 +58,41 @@ export default function Home() {
             ))}
           </dl>
         </div>
+
+        <div className="marquee-wrap relative overflow-hidden border-t border-white/10 py-5" aria-hidden>
+          <div className="marquee gap-10 whitespace-nowrap font-serif text-[22px] italic text-white/35">
+            {[...marqueeItems, ...marqueeItems].map((t, i) => (
+              <span key={i} className="flex items-center gap-10">{t}<span className="h-1.5 w-1.5 rounded-full bg-rose/60" /></span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Now running */}
+      <section aria-labelledby="now" className="py-24 sm:py-28">
+        <Reveal className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20`}>
+          <div>
+            <Heading id="now" label="Now running">Five things in motion, run end to end.</Heading>
+            <p className="mt-6 max-w-[42ch] text-mute">Alongside a full-time role, I design, build, ship and operate my own products. Here is where each one stands today.</p>
+          </div>
+          <ol className="border-t border-ink">
+            {nowRunning.map((n) => (
+              <li key={n.name} className="border-b border-line">
+                <Link href={n.href} className="group grid gap-x-6 gap-y-1 py-5 no-underline sm:grid-cols-[1.1fr_1.4fr_1.6fr] sm:items-center">
+                  <span className="flex items-center gap-3 font-serif text-2xl transition-colors group-hover:text-wine">
+                    <span className="pulse h-2.5 w-2.5 shrink-0 rounded-full bg-wine" aria-hidden />{n.name}
+                  </span>
+                  <span className="pl-[22px] text-[15px] text-body sm:pl-0">{n.what}</span>
+                  <span className="pl-[22px] text-[15px] text-mute sm:pl-0"><span className="text-wine">Next →</span> {n.next}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </section>
 
       {/* Experience */}
-      <section aria-labelledby="experience" className="py-24 sm:py-32">
+      <section aria-labelledby="experience" className="border-t border-line py-24 sm:py-32">
         <Reveal className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.7fr] lg:gap-20`}>
           <Heading id="experience" label="Experience">From internships to full-time engineering.</Heading>
           <div>
@@ -187,7 +213,7 @@ export default function Home() {
                       {r.results.map((x) => (
                         <div key={x.label} className="grid grid-cols-[1fr_4rem] items-center gap-x-3 text-sm sm:grid-cols-[12rem_1fr_4rem]">
                           <span>{x.label}</span>
-                          <span className="col-span-2 row-start-2 h-2 overflow-hidden rounded-full bg-line sm:col-span-1 sm:row-start-auto"><span className={`block h-full rounded-full ${"best" in x && x.best ? "bg-wine" : "bg-ink"}`} style={{ width: `${x.value}%` }} /></span>
+                          <span className="col-span-2 row-start-2 h-2 overflow-hidden rounded-full bg-line sm:col-span-1 sm:row-start-auto"><span className="block h-full" style={{ width: `${x.value}%` }}><span className={`bar-fill block h-full rounded-full ${"best" in x && x.best ? "bg-wine" : "bg-ink"}`} /></span></span>
                           <span className="text-right tabular-nums">{x.value.toFixed(2)}%</span>
                         </div>
                       ))}

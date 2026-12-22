@@ -102,7 +102,7 @@ export const websites: Website[] = [
     kind: "Own studio · software, games and AI",
     detail: "Bilingual website for Fatma's own studio and its three divisions, with project pages and a game playable on the page.",
     stack: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion",
-    image: "/img/site-fomer.webp",
+    image: "/img/site-fomer-en.webp",
   },
 ];
 
@@ -465,3 +465,14 @@ export const faq: { id: string; tags: string[]; answer: string; url: string; tit
       "In HOPE + TUNA, her ongoing research, the best ResNet-18 configuration on CIFAR-100 (10 tasks × 10 classes) reached 56.69% average accuracy versus a 44.50% baseline, with 16.64% forgetting. These figures come from the project's internal progress report (May 2026) and are not peer reviewed; no publication is claimed yet.",
   },
 ];
+
+// What is actively moving right now. Statuses mirror the verified project data.
+export const nowRunning: { name: string; href: string; what: string; next: string }[] = [
+  { name: "Şantera", href: "/projects/santera", what: "Running on a staging server", next: "First customer pilot" },
+  { name: "SmartWardrobe AI", href: "/projects/smartwardrobe-ai", what: "Version 1.0 complete, web build live", next: "Closed beta, then App Store and Google Play" },
+  { name: "Stack & Sell", href: "/projects/stack-and-sell", what: "Playable in the browser", next: "iOS and Android release" },
+  { name: "Digtopia", href: "/projects/digtopia", what: "Simulation core merged, 300+ tests", next: "On-device performance on iPhone and iPad" },
+  { name: "HOPE + TUNA", href: "/research#hope-tuna", what: "ResNet-18 results in the progress report", next: "ViT-B/16 runs on lab GPUs, toward a paper" },
+];
+
+export const marqueeItems = ["C# / .NET 8", "ASP.NET Core", "EF Core", "PostgreSQL", "PyTorch DDP", "NCCL", "ZeroMQ", "Protocol Buffers", "FastAPI", "Claude API", "Next.js", "React", "Expo", "Flutter", "Three.js", "Unity", "Docker", "GitHub Actions"];

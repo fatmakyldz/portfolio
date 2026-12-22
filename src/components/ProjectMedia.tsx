@@ -17,15 +17,18 @@ export function ProjectMedia({ p }: { p: Project }) {
   return (
     <div className="grain relative flex aspect-[5/4] flex-col justify-center overflow-hidden rounded-2xl bg-night p-6 text-white sm:p-10">
       <p className="mb-5 text-[13px] text-white/50">Architecture</p>
-      <div className="lift grid gap-2.5">
+      <div className="lift">
         {rows.map((row, i) => (
-          <div key={i} className="flex flex-wrap gap-2.5">
+          <div key={i}>
+          {i > 0 && <div className={`wire ${i % 2 ? "" : "delay"}`} aria-hidden />}
+          <div className="flex flex-wrap gap-2.5">
             {row.map((n) => (
               <div key={n.label} className={`flex-[1_1_7rem] rounded-lg border px-3 py-2.5 ${n.key ? "border-rose/60 bg-rose/10" : "border-white/12 bg-white/[.04]"}`}>
                 <b className="block text-[13.5px] font-semibold">{n.label}</b>
                 <span className="text-[12.5px] text-white/55">{n.detail}</span>
               </div>
             ))}
+          </div>
           </div>
         ))}
       </div>
