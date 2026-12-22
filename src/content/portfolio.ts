@@ -176,7 +176,7 @@ export const projects: Project[] = [
     kicker: "Full-stack web · small business finance",
     summary:
       "A shared ledger for a two-partner business: receipts, recurring payments, partner balances and accountant exports, with money stored as integers, never floats.",
-    status: "Feature complete for daily use",
+    status: "Deployed on Render; installs on phones as a home-screen web app",
     stack: ["Python", "FastAPI", "SQLAlchemy", "SQLite", "Jinja2", "pytest", "Docker", "Caddy"],
     problem:
       "Two partners paying for fuel, wages and leasing out of their own pockets lost track of who owed whom, and month-end reports for the accountant were assembled by hand.",
@@ -185,14 +185,22 @@ export const projects: Project[] = [
     architecture: [
       "A single FastAPI process with server-rendered Jinja2 templates, SQLAlchemy and SQLite, so it runs on one small machine with one data folder.",
       "Money is stored as integer minor units (kuruş), never floating point. A strict parser accepts Turkish and phone-keyboard formats and rejects ambiguous amounts instead of guessing.",
-      "Recurring instalments such as leasing open automatically each month; a scheduler inside the process sends due-date reminder e-mails.",
+      "Recurring instalments such as leasing open automatically each month; a scheduler inside the process sends due-date reminder e-mails. An instalment can be set in euros, and its lira equivalent uses the Central Bank of Türkiye's daily rate.",
       "Partner balance shows who paid what and who owes whom; monthly profit and loss, category breakdowns and a 12-month trend.",
       "Exports to PDF and multi-sheet Excel for the accountant. Packaged with Docker and Caddy, with Render and Fly.io configurations.",
     ],
     outcome: [
       "Covers daily entry, partner balance, monthly profit and loss and accountant exports.",
-      "pytest coverage of money parsing, balances, recurring payments and the main app flows. Installable on phones as a web app.",
+      "pytest coverage of money parsing, balances, exchange rates, recurring payments and the main app flows.",
+      "Deployed on Render and installed on a phone's home screen as a web app.",
     ],
+    shots: [
+      { src: "/img/od-today.webp", alt: "Today screen with add expense and add income buttons, the day's receipt and the monthly income, expense and net totals", w: 384, h: 780 },
+      { src: "/img/od-fixed.webp", alt: "Fixed payments screen with a form for a monthly instalment, its currency and the next payment date", w: 384, h: 780 },
+      { src: "/img/od-partners.webp", alt: "Partner balance screen showing what each partner paid and received and that the account is settled", w: 384, h: 780 },
+      { src: "/img/od-report.webp", alt: "Monthly report with profit and loss, expense breakdown and a 12-month trend", w: 384, h: 780 },
+    ],
+    shotCaption: "Screens from the deployed app (Turkish interface, empty month). Partner names are blurred.",
     diagram: {
       rows: [
         [{ label: "Phone browser", detail: "Entry form, receipt photo" }],
