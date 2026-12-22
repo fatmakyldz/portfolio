@@ -16,7 +16,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   ...(preview
-    ? { output: "export", trailingSlash: true, images: { unoptimized: true }, pageExtensions: ["tsx"] }
+    ? { output: "export", distDir: ".next-preview", trailingSlash: true, images: { unoptimized: true }, pageExtensions: ["tsx"] }
     : {
         async headers() {
           return [{ source: "/:path*", headers: securityHeaders }];

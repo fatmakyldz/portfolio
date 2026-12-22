@@ -8,7 +8,7 @@ execSync("next build", { stdio: "inherit", env: { ...process.env, PREVIEW_EXPORT
 
 const out = "preview-dist";
 rmSync(out, { recursive: true, force: true });
-cpSync("out", out, { recursive: true });
+cpSync(".next-preview", out, { recursive: true });
 for (const p of ["_not-found", "404", "opengraph-image"]) rmSync(join(out, p), { recursive: true, force: true });
 renameSync(join(out, "_next"), join(out, "next-static"));
 
