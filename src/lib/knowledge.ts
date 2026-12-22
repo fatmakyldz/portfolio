@@ -1,4 +1,4 @@
-import { boundaries, codeSamples, earlierExperience, education, experience, websites, faq, projects, research, site, skills } from "../content/portfolio.ts";
+import { boundaries, codeSamples, courses, earlierExperience, education, experience, websites, faq, projects, research, site, skills } from "../content/portfolio.ts";
 
 export type Chunk = { id: string; title: string; url: string; text: string; tags: string[] };
 
@@ -45,8 +45,8 @@ export function buildKnowledge(): Chunk[] {
     id: "education",
     title: "Education",
     url: "/#education",
-    tags: ["education", "degree", "university", "school", "graduate", "graduated", "bahcesehir", "bachelor", "bsc", "study"],
-    text: `${education.degree}, ${education.school}, ${education.place}, graduated ${education.year}. ${education.detail}`,
+    tags: ["education", "degree", "university", "school", "graduate", "graduated", "bahcesehir", "bachelor", "bsc", "study", "certificate", "certificates", "certification", "coursera", "course", "courses", "project", "management"],
+    text: `${education.degree}, ${education.school}, ${education.place}, graduated ${education.year}. ${education.detail} Course certificates: ${courses.map((c) => `${c.name} (${c.issuer}, ${c.date})`).join("; ")}.`,
   });
 
   chunks.push({

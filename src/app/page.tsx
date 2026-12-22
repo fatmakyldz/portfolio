@@ -3,7 +3,7 @@ import { AskButton } from "@/components/AskButton";
 import { Reveal } from "@/components/Reveal";
 import { Browser, Phone } from "@/components/Frames";
 import { ProjectMedia } from "@/components/ProjectMedia";
-import { suggested, codeSamples, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
+import { suggested, codeSamples, courses, earlierExperience, education, experience, projects, research, site, skills, websites } from "@/content/portfolio";
 
 const wrap = "mx-auto max-w-7xl px-5 sm:px-8";
 
@@ -220,6 +220,15 @@ export default function Home() {
               <h3 className="font-serif text-[clamp(26px,2.8vw,34px)]">{education.degree}</h3>
               <p className="mt-1 text-mute">{education.school} · {education.place} · {education.year}</p>
               <p className="mt-3 text-body">{education.detail}</p>
+              <h4 className="mt-8 text-sm font-semibold">Course certificates</h4>
+              <ul className="mt-2 grid gap-2 text-[15px]">
+                {courses.map((c) => (
+                  <li key={c.verify} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-t border-line pt-2">
+                    <span>{c.name} <span className="text-mute">· {c.issuer} · {c.date}</span></span>
+                    <a href={c.verify} className="text-[14px] text-wine underline">Verify</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Reveal>

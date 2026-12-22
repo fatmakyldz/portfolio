@@ -106,6 +106,13 @@ export const websites: Website[] = [
   },
 ];
 
+// Coursera course certificates (Google). Verify links are Coursera's public verification pages.
+export const courses: { name: string; issuer: string; date: string; verify: string }[] = [
+  { name: "Foundations of Project Management", issuer: "Google · Coursera", date: "April 2024", verify: "https://coursera.org/verify/S66ZZUKXY9MQ" },
+  { name: "Project Initiation: Starting a Successful Project", issuer: "Google · Coursera", date: "April 2024", verify: "https://coursera.org/verify/HYV5EUV22WAG" },
+  { name: "Capstone: Applying Project Management in the Real World", issuer: "Google · Coursera", date: "April 2024", verify: "https://coursera.org/verify/DKVDXY9PA2X3" },
+];
+
 export const education = {
   degree: "B.Sc. Software Engineering",
   school: "Bahçeşehir University",
