@@ -39,7 +39,6 @@ export const experience = {
     "Develop Windows desktop applications in C# on .NET 6 with WinForms and DevExpress, used to configure, monitor and exchange data with embedded hardware.",
     "Implement local persistence with Entity Framework Core and SQLite, including schema design and data access layers.",
     "Build message-based communication between desktop tools and devices using ZeroMQ, with Protocol Buffers as the interface contract.",
-    "Write interface documentation that explains message definitions and data flows to customer engineering teams.",
     "Work with embedded Linux devices for configuration and integration testing.",
   ],
   confidentiality:
@@ -273,6 +272,88 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "media-studio",
+    name: "Media Studio",
+    kicker: "Agentic automation · two YouTube channels · personal project",
+    summary:
+      "The production system behind two YouTube documentary channels, Hype Autopsy (English, U.S. audience) and Bi' Düşünsene (Turkish). Claude agents run research, scripts, voice-over, asset handling and render preparation through purpose-built skills, while code-enforced gates keep every publish tied to an explicit human approval.",
+    status: "In daily use for both channels; source code is private",
+    stack: ["Python", "Claude agents and skills", "MCP connectors", "ElevenLabs", "Remotion", "TypeScript", "ffmpeg", "Whisper (sherpa-onnx)", "Postiz", "macOS launchd"],
+    problem:
+      "Making documentary videos for two channels every week means research, fact-checking, scripts, voice-over, hundreds of visual assets, rendering, covers and scheduling. Handing that to AI agents only works if a wrong or unreviewed video can never go out by accident, and if quality problems are measured rather than guessed.",
+    contribution:
+      "Personal project, designed and run by Fatma; not professional or client work. She designed the workflow, the approval rules and the tools, and the agents operate within them; she approves the weekly topics and every final publication. Hype Autopsy is her own channel; Bi' Düşünsene is a family channel she produces with its owner.",
+    architecture: [
+      "Seven agent skills split the work: research with a claim register and fact-checking, script and voice-over, visuals and assets, Remotion rendering, publishing and analytics, plus one skill per channel for its identity and editorial rules.",
+      "Voice-over goes through the ElevenLabs connector with a credit estimate before each run. Images made by hand in ChatGPT or Gemini are dropped into a Drive inbox; a tool matches each file to its scene, renames it, checks it and adds it to the project manifest, and Whisper (sherpa-onnx) matches unnamed audio files to their sections.",
+      "Each channel has its own Remotion project; timelines are built from the real length of the voice-over, with word-level captions exported as SRT/VTT.",
+      "A single render queue on a Mac (launchd) runs only whitelisted commands, refuses an output that was not rewritten in this run, and fails on silent audio, a black first frame or a broken file. A finished render is a technical pass, never a publish permission.",
+      "Automated QC measures what can be measured (missing or quiet audio, black openings, long freezes, slide-like pacing in Shorts, repeated frames, loudness) and marks editorial points as needing human review.",
+      "A publish gate hashes the video, cover, title, description, channel, platform and time into one approval record. Any change after approval voids it, a missing cover or failed QC blocks it, and a second post of the same item to the same platform is refused. Agents may schedule through Postiz only after the gate passes, and a daily reconciliation flags any queued post that has no approval record.",
+      "One content register holds every item of both channels; a status changes only with evidence such as a platform ID, a QC file or the owner's message.",
+    ],
+    outcome: [
+      "In use for both channels. The content register of 14 December 2026 lists seven published long Hype Autopsy episodes and three long Bi' Düşünsene videos, plus Shorts for both.",
+      "The production tools have an end-to-end test suite that runs on free local media (ffmpeg test sources and text-to-speech), and the publish gate has its own tests.",
+    ],
+    diagram: {
+      rows: [
+        [
+          { label: "Research", detail: "Claims and sources" },
+          { label: "Script and voice", detail: "ElevenLabs" },
+          { label: "Assets", detail: "Drive inbox → manifest" },
+        ],
+        [{ label: "Claude agents + skills", detail: "Work inside the owner's rules", key: true }],
+        [
+          { label: "Render queue", detail: "Remotion · whitelist" },
+          { label: "QC", detail: "Measured checks" },
+          { label: "Publish gate", detail: "Hashed approval → Postiz" },
+        ],
+      ],
+      arrows: ["Weekly topic approval", "Final approval per video and platform"],
+    },
+    links: [{ label: "Hype Autopsy on YouTube", href: "https://www.youtube.com/@thehypeautopsy" }],
+    privacy: "Private repository; described without source code.",
+  },
+  {
+    slug: "arvantis-npcs",
+    name: "Arvantis AI NPCs",
+    kicker: "Applied AI · game systems · personal project",
+    summary:
+      "Claude-powered officials for Arvantis, a Minecraft economy server: a clerk, a city guide, police, bank, hospital and factory staff who answer players in Turkish. The model only speaks; every action and every number comes from the game itself.",
+    status: "Built and merged; the server never opened to players and the project is paused",
+    stack: ["Java 25", "Paper", "Claude API", "PostgreSQL", "Flyway", "HikariCP", "JUnit", "Testcontainers"],
+    problem:
+      "A town full of institutions is only a set of commands until someone stands behind the counter. NPCs that talk with an LLM must not invent prices or records, must not be talked into acting, must not slow the game down, and must keep running when the API is down or the budget is spent.",
+    contribution:
+      "Personal project for a server run with two partners; not professional or client work. Fatma owns the code and designed the NPC architecture, its safety rules and the four delivery packages: NPC foundation, law, civic services, and factories with quests.",
+    architecture: [
+      "The model speaks, the plugin acts: the model cannot call any game service. It returns text plus, at most, one offer ID from a fixed list per persona, which the plugin shows as a dialog button; IDs outside the list are dropped.",
+      "Facts come from the game, not the model: balances, parcel prices, zones and records are read from the same services the commands use and injected into the prompt, and persona knowledge lives in the language files.",
+      "Player text is placed inside a delimited block as data, and every reply passes the same word filter as player names before it is shown.",
+      "Bounded cost: per-player and daily token quotas, per-NPC rate limits, a hard output cap and a global daily budget; cached input tokens count at a reduced weight, and an admin command shows usage.",
+      "The HTTP call runs on its own executor, never on the game's main thread. When the API is down, a quota is spent or the filter blocks a reply, the NPC answers with a prepared line and its buttons still work.",
+      "NPCs are vanilla Mannequin entities stored in PostgreSQL and adopted again after a restart, with dialog screens, head bubbles and per-player memory; no client mod.",
+    ],
+    outcome: [
+      "All four packages are built and on the main branch, with tests for the conversation service, persistence, settings, screens and admin tools.",
+      "The server never opened to players, so there is no player data; the project is paused.",
+    ],
+    diagram: {
+      rows: [
+        [{ label: "Player", detail: "Right-click → dialog, typed question" }],
+        [{ label: "NPC conversation service", detail: "Game facts in, offer whitelist out", key: true }],
+        [
+          { label: "Claude API", detail: "Own executor · quotas" },
+          { label: "Game services", detail: "Land, bank, law, market" },
+          { label: "PostgreSQL", detail: "NPCs, memory, usage" },
+        ],
+      ],
+      arrows: ["Text + offer buttons", "Reads facts · never acts for the model"],
+    },
+    privacy: "Private repository; described without source code.",
+  },
+  {
     slug: "ortakdepo",
     name: "OrtakDepo",
     kicker: "Full-stack web · small business finance",
@@ -431,7 +512,7 @@ export const skills: { group: string; items: string }[] = [
   { group: "Languages", items: "C#, Python, Java, TypeScript, JavaScript, C, Dart" },
   { group: ".NET & desktop", items: ".NET 6 and 8, ASP.NET Core, WinForms, DevExpress, Entity Framework Core" },
   { group: "Backend & APIs", items: "FastAPI, NestJS, REST, JWT authentication, SignalR, Hangfire, SQLAlchemy, Alembic, TypeORM" },
-  { group: "Messaging & interfaces", items: "ZeroMQ, Protocol Buffers, interface control documentation" },
+  { group: "Messaging & interfaces", items: "ZeroMQ, Protocol Buffers" },
   { group: "Data", items: "PostgreSQL, SQLite, Redis, pgvector" },
   { group: "Distributed ML", items: "PyTorch, DistributedDataParallel, NCCL, torchrun, mixed precision, continual learning" },
   { group: "Applied AI", items: "Claude and OpenAI APIs, Groq, LangChain tool-calling agents, RAG, embeddings, pgvector, vision-LLM pipelines, output validation, source attribution" },
@@ -482,7 +563,7 @@ export const faq: { id: string; tags: string[]; answer: string; url: string; tit
     url: "/#experience",
     tags: ["ctech", "current", "job", "work", "employer", "intern", "internship", "candidate", "experience"],
     answer:
-      "Fatma works at CTech Bilişim Teknolojileri, a defense technology company in Istanbul. Her roles there: software engineering intern (June – August 2025), part-time candidate engineer in the Application Software Department (October 2025 – June 2026) and full-time software engineer since July 2026. She builds C#/.NET 6 desktop applications with WinForms and DevExpress, persistence with EF Core and SQLite, and device communication over ZeroMQ with Protocol Buffers, and writes interface documentation for customer engineers. Product and customer details are confidential.",
+      "Fatma works at CTech Bilişim Teknolojileri, a defense technology company in Istanbul. Her roles there: software engineering intern (June – August 2025), part-time candidate engineer in the Application Software Department (October 2025 – June 2026) and full-time software engineer since July 2026. She builds C#/.NET 6 desktop applications with WinForms and DevExpress, persistence with EF Core and SQLite, and device communication over ZeroMQ with Protocol Buffers. Product and customer details are confidential.",
   },
   {
     id: "faq-ctech-backend",
@@ -522,7 +603,7 @@ export const faq: { id: string; tags: string[]; answer: string; url: string; tit
     url: "/projects/smartwardrobe-ai",
     tags: ["llm", "llms", "ai", "claude", "gpt", "openai", "applied", "model", "models", "production", "rag", "vision"],
     answer:
-      "In SmartWardrobe AI, Fatma routes tagging and outfit generation to Anthropic Claude models with Groq-hosted models as fallback. The model may only reference the user's own item IDs, every structured answer is validated server-side, and the model never writes to the database. She has also built a RAG system with LangChain and pgvector.",
+      "In SmartWardrobe AI, Fatma routes tagging and outfit generation to Anthropic Claude models with Groq-hosted models as fallback. The model may only reference the user's own item IDs, every structured answer is validated server-side, and the model never writes to the database. She has also built Customer Intelligence RAG, a LangChain tool-calling agent over pgvector; Claude-powered NPCs for the Arvantis game server, where the model only speaks and the plugin acts; and Media Studio, where Claude agents produce videos for two YouTube channels behind a hashed human-approval gate. All three are personal projects.",
   },
   {
     id: "faq-research-results",
