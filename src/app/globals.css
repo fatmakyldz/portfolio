@@ -16,6 +16,10 @@
   --color-soft: var(--soft);
   --color-wine: var(--wine);
   --color-body: var(--body);
+  --color-night: #0f0e0e;
+  --color-night-2: #1a1717;
+  --color-rose: #d9909b;
+  --color-deep: #3b0c16;
 }
 
 :root {
@@ -51,6 +55,13 @@ a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .dash > li { position: relative; padding-left: 1.4rem; }
 .dash > li::before { content: ""; position: absolute; left: 0; top: .78em; width: .65rem; height: 1px; background: var(--wine); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.rise-1 { animation-delay: .08s; } .rise-2 { animation-delay: .2s; } .rise-3 { animation-delay: .34s; } .rise-4 { animation-delay: .48s; }
+.lift { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
+.group:hover .lift { transform: translateY(-6px); }
+.grain { background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: 3px 3px; }
 
 .snap-row { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
 .snap-row > * { flex: 0 0 auto; scroll-snap-align: start; }

@@ -1,4 +1,4 @@
-import { boundaries, codeSamples, earlierExperience, education, experience, faq, projects, research, site, skills } from "../content/portfolio.ts";
+import { boundaries, codeSamples, earlierExperience, education, experience, websites, faq, projects, research, site, skills } from "../content/portfolio.ts";
 
 export type Chunk = { id: string; title: string; url: string; text: string; tags: string[] };
 
@@ -31,6 +31,14 @@ export function buildKnowledge(): Chunk[] {
     url: "/#experience",
     tags: ["internship", "internships", "intern", "cyber", "gear", "yildiz", "birlik", "web", "php", "earlier", "previous", "experience", "ai", "data", "science"],
     text: earlierExperience.map((e) => `${e.title} at ${e.company} (${e.place}), ${e.period}: ${e.detail}`).join(" "),
+  });
+
+  chunks.push({
+    id: "websites",
+    title: "Websites built for clients",
+    url: "/#websites",
+    tags: ["website", "websites", "client", "clients", "freelance", "web", "sezkar", "szg", "yildiz", "birlik", "fomer", "studio", "frontend", "next.js", "nextjs", "live"],
+    text: "Live websites Fatma designed and built: " + websites.map((w) => `${w.name} (${w.host}; ${w.kind}): ${w.detail} Stack: ${w.stack}.`).join(" "),
   });
 
   chunks.push({

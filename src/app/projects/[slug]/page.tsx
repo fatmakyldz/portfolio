@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { AskButton } from "@/components/AskButton";
 import { Diagram } from "@/components/Diagram";
 import { Reveal } from "@/components/Reveal";
-import { Shots } from "@/components/Shots";
+import { Phone } from "@/components/Frames";
+import { ProjectMedia } from "@/components/ProjectMedia";
 import { Tags } from "@/components/Tags";
 import { projects } from "@/content/portfolio";
 
@@ -57,13 +58,22 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5"><dt className="text-mute">Status</dt><dd>{p.status}</dd></div>
           <div className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5"><dt className="text-mute">Role</dt><dd>{p.contribution}</dd></div>
           {p.links?.length ? (
-            <div className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5"><dt className="text-mute">Links</dt><dd className="flex flex-wrap gap-4">{p.links.map((l) => <a key={l.href} href={l.href} className="underline hover:text-wine">{l.label}</a>)}</dd></div>
+            <div className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3.5"><dt className="text-mute">Links</dt><dd className="flex flex-wrap gap-4">{p.links.map((l) => <a key={l.href} href={l.href} className="inline-flex items-center rounded-full bg-ink px-4 py-1.5 text-[14px] font-medium text-paper no-underline hover:bg-wine">{l.label} ↗</a>)}</dd></div>
           ) : null}
         </dl>
       </header>
 
       <div className="mt-14">
-        {p.shots ? <Shots shots={p.shots} caption={p.shotCaption} size="lg" /> : p.diagram ? <div className="max-w-3xl"><Diagram d={p.diagram} label={`${p.name} architecture overview`} /></div> : null}
+        {p.shots ? (
+          <figure>
+            <div className="snap-row gap-5 rounded-2xl bg-soft p-6 sm:p-10" tabIndex={0} aria-label="Screenshots, scroll sideways">
+              {p.shots.map((s) => <Phone key={s.src} src={s.src} alt={s.alt} className="w-[min(62vw,230px)]" />)}
+            </div>
+            {p.shotCaption && <figcaption className="mt-3 text-[13px] text-mute">{p.shotCaption}</figcaption>}
+          </figure>
+        ) : (
+          <div className="max-w-4xl"><ProjectMedia p={p} /></div>
+        )}
       </div>
 
       <div className="mt-16">

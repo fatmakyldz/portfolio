@@ -1,4 +1,4 @@
 import next from "eslint-config-next/core-web-vitals";
 import ts from "eslint-config-next/typescript";
-const config = [...next, ...ts, { ignores: [".next/**", "out/**", "preview-dist/**", "node_modules/**"] }];
+const config = [...next, ...ts, { ignores: [".next/**", "out/**", "preview-dist/**", ".next-preview/**", "public/play/**", "node_modules/**"] }];
 export default config;
