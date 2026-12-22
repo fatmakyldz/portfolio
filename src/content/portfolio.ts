@@ -97,7 +97,7 @@ export const websites: Website[] = [
   },
   {
     name: "FOMER",
-    url: "https://www.fomertech.com",
+    url: "https://www.fomertech.com/en",
     host: "fomertech.com",
     kind: "Own studio · software, games and AI",
     detail: "Bilingual website for Fatma's own studio and its three divisions, with project pages and a game playable on the page.",

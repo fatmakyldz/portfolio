@@ -42,7 +42,7 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[640px]" aria-label="Screens from Fatma's projects" role="img">
-            <Browser src={websites[1].image} alt="" host={websites[1].host} priority className="rise rise-2 absolute left-0 top-[4%] w-[88%]" />
+            <Browser src={websites[3].image} alt="" host={websites[3].host} priority className="rise rise-2 absolute left-0 top-[4%] w-[88%]" />
             <Phone src={sw[0].src} alt="" priority className="rise rise-3 absolute bottom-0 right-[22%] w-[29%] -rotate-[3deg]" />
             <Phone src={ss[1].src} alt="" priority className="rise rise-4 absolute bottom-[6%] right-0 w-[27%] rotate-[4deg]" />
           </div>
