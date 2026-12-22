@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Stack &amp; Sell — play in the browser</title>
+
+  <script type="module" crossorigin src="./assets/index-CGzjEK3e.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-CN3IEFrW.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-diZHG8JX.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" hidden>
+    <div id="left">
+      <div class="chip"><span class="coin"></span><span id="coins">0</span></div>
+      <div id="hp"><span class="heart"></span><div id="hpBar"><i id="hpFill"></i></div></div>
+      <div id="warm" hidden><span class="flake">❄</span><div id="warmBar"><i id="warmFill"></i></div></div>
+    </div>
+    <div id="mid">
+      <div id="lvl">Bölüm 1</div>
+      <div id="lvlSub"></div>
+      <div id="bar"><i id="barFill"></i></div>
+    </div>
+    <div id="right">
+      <div class="chip s" id="sack">Sırt 0</div>
+      <div class="chip s" id="axe">Balta Sv.1</div>
+      <div class="btnrow">
+        <button id="soundBtn" class="lang icon" aria-label="Efektler / Sound effects">🔊</button>
+        <button id="pauseBtn" class="lang icon" aria-label="Duraklat / Pause">II</button>
+        <button id="langBtn" class="lang" aria-label="Dil / Language">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="fade"></div>
+  <div id="aurora"></div>
+  <div id="sandfx"></div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div id="alert" hidden></div>
+  <div id="labels"></div>
+  <div id="joy" hidden><div id="joyKnob"></div></div>
+  <div id="hint" hidden></div>
+
+  <div id="card">
+    <div class="box">
+      <h1 id="cardTitle">Forest Market</h1>
+      <p id="cardText">Loading…</p>
+      <button id="playBtn" disabled>Loading…</button>
+      <button id="newBtn" class="alt" hidden>Start over</button>
+      <button id="cardLang" class="alt lang-wide">Türkçe</button>
+    </div>
+  </div>
+
+</body>
+</html>

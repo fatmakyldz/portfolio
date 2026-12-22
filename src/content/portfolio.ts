@@ -213,7 +213,7 @@ export const projects: Project[] = [
     kicker: "3D game · web and mobile",
     summary:
       "A Three.js resource-gathering and trading game built once for YouTube Playables, iOS and Android, with a bot that plays the whole game to tune its pacing.",
-    status: "iOS and Android releases in preparation",
+    status: "Playable in the browser; iOS and Android releases in preparation",
     stack: ["JavaScript", "Three.js", "Vite", "Capacitor", "YouTube Playables SDK", "Python (test bot)"],
     problem:
       "Ship one codebase to YouTube Playables, iOS and Android while keeping the economy balanced across the first world's roughly 40-minute progression and passing each platform's technical requirements.",
@@ -225,7 +225,7 @@ export const projects: Project[] = [
       "Capacitor wraps the same build for iOS and Android. Balance numbers live in one configuration module.",
     ],
     outcome: [
-      "Three worlds; the first has nine stages.",
+      "Ten worlds plus a procedurally generated Endless Road; the first world has nine stages.",
       "An automated bot plays the full game from start to finish and reports per-stage timings used to tune pacing; smoke tests run against a mock Playables SDK.",
     ],
     shots: [
@@ -235,7 +235,8 @@ export const projects: Project[] = [
       { src: "/img/ss-liman.webp", alt: "Harbor level with fishers and a new stall to unlock", w: 480, h: 853 },
     ],
     shotCaption: "Gameplay captures used for the store listing.",
-    privacy: "Private repository; described without source code.",
+    links: [{ label: "Play in the browser", href: "/play/stack-and-sell/index.html" }],
+    privacy: "Private repository; described without source code. The browser build is the web version of the game.",
   },
   {
     slug: "digtopia",
