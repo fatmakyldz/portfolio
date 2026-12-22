@@ -19,10 +19,26 @@ export function buildKnowledge(): Chunk[] {
     id: "experience",
     title: "Professional experience at CTech",
     url: "/#experience",
-    tags: ["experience", "work", "job", "employer", "ctech", "intern", "internship", "candidate", "engineer", "current", "csharp", "c#", ".net", "dotnet", "winforms", "devexpress", "zeromq", "protobuf", "desktop", "embedded", "years", "defense", "professional"],
+    tags: ["experience", "work", "job", "employer", "ctech", "intern", "internship", "candidate", "engineer", "current", "csharp", "c#", ".net", "dotnet", "winforms", "devexpress", "zeromq", "protobuf", "desktop", "embedded", "years", "defense", "professional", "microservice", "microservices", "backend", "messaging", "distributed", "real-time", "realtime", "audio", "recording", "md5", "integrity", "file", "transfer", "inter-service", "performance", "services"],
     text: `${site.name} works at ${experience.company} (${experience.place}), a ${experience.context.toLowerCase()}. Roles: ${experience.roles
       .map((r) => `${r.title}${r.note ? ` (${r.note.toLowerCase()})` : ""}, ${r.period}`)
       .join("; ")}. Work across these roles: ${experience.highlights.join(" ")} ${experience.confidentiality}`,
+  });
+
+  chunks.push({
+    id: "evidence-types",
+    title: "How her experience is organised",
+    url: "/#experience",
+    tags: ["professional", "personal", "side", "project", "projects", "research", "transferable", "commercial", "industry", "paid", "client", "freelance", "academic", "fit", "qualified", "experience", "evidence"],
+    text: `Fatma's evidence falls into four kinds, which should not be mixed up. (1) Confirmed professional experience: ${experience.roles.map((r) => `${r.title} at ${experience.company}, ${r.period}`).join("; ")}; and earlier internships: ${earlierExperience.map((e) => `${e.title} at ${e.company}, ${e.period}`).join("; ")}. (2) Client websites built for real businesses and launched: ${websites.map((w) => w.name).join(", ")} (FOMER is her own studio). (3) Personal projects she designed and built herself, not employment: ${projects.map((p) => p.name).join(", ")}. (4) Research: ${research.map((r) => `${r.name} (${r.kicker})`).join("; ")}. Skills shown only in personal projects or research are transferable skills, not professional experience. Total years of experience are not stated in the portfolio; only the dates above are.`,
+  });
+
+  chunks.push({
+    id: "release-status",
+    title: "Where each project stands",
+    url: "/#projects",
+    tags: ["status", "live", "launched", "production", "deployed", "staging", "released", "release", "app", "store", "ios", "android", "play", "playable", "browser", "users", "customers", "beta", "pilot", "available", "download"],
+    text: `Exact status of each project (do not upgrade these): ${projects.map((p) => `${p.name}: ${p.status}.`).join(" ")} Client websites live on their own domains: ${websites.map((w) => w.host).join(", ")}. None of her apps is in the App Store or Google Play yet, and no user or customer numbers are claimed.`,
   });
 
   chunks.push({

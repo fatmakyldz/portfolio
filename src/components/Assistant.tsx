@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { offlineAnswer } from "@/lib/knowledge";
 import { suggested } from "@/content/portfolio";
 
-type Msg = { role: "user" | "assistant"; content: string; sources?: { title: string; url: string }[] };
+type Msg = { role: "user" | "assistant"; content: string; sources?: { title: string; url: string }[]; error?: boolean };
+
+// Recent turns sent as context; the server trims further if needed.
+const HISTORY = 10;
 
 
 const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
@@ -34,11 +37,16 @@ export function Assistant() {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
+          body: JSON.stringify({
+            messages: next
+              .filter((m) => !m.error)
+              .slice(-HISTORY)
+              .map(({ role, content }) => ({ role, content: content.slice(0, 1500) })),
+          }),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          setMsgs([...next, { role: "assistant", content: data.message ?? "Something went wrong. Please try again." }]);
+          setMsgs([...next, { role: "assistant", content: data.message ?? "Something went wrong. Please try again.", error: true }]);
         } else {
           setMsgs([...next, { role: "assistant", content: data.answer, sources: data.sources }]);
           if (data.mode === "offline") setNote("Answering directly from the portfolio text.");

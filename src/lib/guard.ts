@@ -1,6 +1,8 @@
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
-export const LIMITS = { maxMessages: 12, maxChars: 800, maxTotalChars: 6000 };
+// maxChars applies to the question being asked now. Earlier turns are context:
+// they are clipped and the oldest are dropped to fit the budget, never rejected.
+export const LIMITS = { maxMessages: 12, maxChars: 800, maxHistoryChars: 1200, maxTotalChars: 8000 };
 
 // Patterns that commonly signal attempts to override the assistant's rules.
 const INJECTION = [
@@ -17,29 +19,51 @@ export function looksLikeInjection(text: string): boolean {
   return INJECTION.some((re) => re.test(text));
 }
 
-// Validates and normalises the client payload. Returns null when invalid.
-export function sanitizeMessages(input: unknown): ChatMessage[] | null {
-  if (!Array.isArray(input) || input.length === 0) return null;
-  const msgs = input.slice(-LIMITS.maxMessages);
-  const out: ChatMessage[] = [];
-  let total = 0;
-  for (const m of msgs) {
-    if (!m || typeof m !== "object") return null;
+export type SanitizeResult = { ok: true; messages: ChatMessage[] } | { ok: false; reason: "invalid" | "too_long" };
+
+const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+// Validates and normalises the client payload.
+// Only the latest user message is length-checked; history is trimmed to a budget.
+export function checkMessages(input: unknown): SanitizeResult {
+  if (!Array.isArray(input) || input.length === 0) return { ok: false, reason: "invalid" };
+  const parsed: ChatMessage[] = [];
+  for (const m of input.slice(-LIMITS.maxMessages * 2)) {
+    if (!m || typeof m !== "object") return { ok: false, reason: "invalid" };
     const { role, content } = m as Record<string, unknown>;
-    if ((role !== "user" && role !== "assistant") || typeof content !== "string") return null;
-    // Strip control characters, keep newlines and tabs.
-    const clean = content.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
-    if (!clean) continue;
-    if (clean.length > LIMITS.maxChars && role === "user") return null;
-    const clipped = clean.slice(0, LIMITS.maxChars * 2);
-    total += clipped.length;
-    out.push({ role, content: clipped });
+    if ((role !== "user" && role !== "assistant") || typeof content !== "string") return { ok: false, reason: "invalid" };
+    const clean = content.replace(CONTROL, "").trim();
+    if (clean) parsed.push({ role, content: clean });
   }
-  if (total > LIMITS.maxTotalChars) return null;
-  if (!out.length || out[out.length - 1].role !== "user") return null;
-  // The API expects the conversation to start with a user turn.
-  while (out.length && out[0].role !== "user") out.shift();
-  return out;
+  const last = parsed[parsed.length - 1];
+  if (!last || last.role !== "user") return { ok: false, reason: "invalid" };
+  if (last.content.length > LIMITS.maxChars) return { ok: false, reason: "too_long" };
+
+  // Walk back from the question, keeping as much recent context as fits.
+  const kept: ChatMessage[] = [last];
+  let total = last.content.length;
+  for (let i = parsed.length - 2; i >= 0 && kept.length < LIMITS.maxMessages; i--) {
+    const m = parsed[i];
+    const text = m.content.length > LIMITS.maxHistoryChars ? m.content.slice(0, LIMITS.maxHistoryChars) + " [...]" : m.content;
+    if (total + text.length > LIMITS.maxTotalChars) break;
+    total += text.length;
+    kept.unshift({ role: m.role, content: text });
+  }
+  // Merge consecutive turns from the same role and start with a user turn.
+  const merged: ChatMessage[] = [];
+  for (const m of kept) {
+    const prev = merged[merged.length - 1];
+    if (prev && prev.role === m.role) prev.content += "\n\n" + m.content;
+    else merged.push({ ...m });
+  }
+  while (merged.length && merged[0].role !== "user") merged.shift();
+  return { ok: true, messages: merged };
+}
+
+// Back-compatible helper: the cleaned messages, or null when the payload is unusable.
+export function sanitizeMessages(input: unknown): ChatMessage[] | null {
+  const r = checkMessages(input);
+  return r.ok ? r.messages : null;
 }
 
 // Post-filter: the assistant must never speak as Fatma or leak its rules.

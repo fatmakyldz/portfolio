@@ -433,6 +433,22 @@ export const faq: { id: string; tags: string[]; answer: string; url: string; tit
       "Fatma works at CTech Bilişim Teknolojileri, a defense technology company in Istanbul. Her roles there: software engineering intern (June – August 2025), part-time candidate engineer in the Application Software Department (October 2025 – June 2026) and full-time software engineer since July 2026. She builds C#/.NET 6 desktop applications with WinForms and DevExpress, persistence with EF Core and SQLite, and device communication over ZeroMQ with Protocol Buffers, and writes interface documentation for customer engineers. Product and customer details are confidential.",
   },
   {
+    id: "faq-ctech-backend",
+    title: "Backend and microservice work at CTech",
+    url: "/#experience",
+    tags: ["microservice", "microservices", "backend", "services", "messaging", "distributed", "real-time", "audio", "md5", "file", "transfer", "inter-service", "ctech", "professional", "server"],
+    answer:
+      "Fatma's backend and microservice experience at CTech is documented. During her software engineering internship at CTech (June – August 2025) Fatma worked on real-time data and audio recording, a microservice backend, and secure messaging in distributed systems: file transfer, MD5 data integrity checks, inter-service messaging and performance work. In her later roles there (part-time candidate engineer, October 2025 – June 2026; full-time software engineer since July 2026) she builds message-based communication between tools and devices with ZeroMQ and Protocol Buffers. Product, customer and code details are confidential. Her public Binary file transfer sample (C and C# over ZeroMQ, with checksums) shows similar techniques.",
+  },
+  {
+    id: "faq-gaps",
+    title: "Skills the portfolio does not mention",
+    url: "/#skills",
+    tags: ["missing", "gap", "gaps", "lack", "lacks", "without", "weakness", "weaknesses", "kubernetes", "aws", "gcp", "azure", "go", "golang", "rust", "kafka", "cuda", "terraform", "spark"],
+    answer:
+      "If a skill is not listed on this site, that only means it is not documented here, not that Fatma lacks it. The portfolio lists the tools she has used in her work, projects and research; for anything else, the closest related evidence is the best guide, and she can confirm directly at karakusfatmaa9@gmail.com.",
+  },
+  {
     id: "faq-distributed",
     title: "Distributed training experience",
     url: "/research",
